@@ -1,0 +1,258 @@
+/* ============================================================
+   A1R WATER — pixel-faithful rebuild of the Figma design
+   Desktop canvas: 1554px  ·  Mobile canvas: 440px
+   The whole canvas is scaled to the viewport (see app.js → fitPage),
+   so every proportion matches the Figma artboard at any width.
+   ============================================================ */
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:#fff;color:#000;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+
+:root{
+  --sans:'Special Gothic','Arial Narrow Bold',system-ui,sans-serif;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --mono:'Spline Sans Mono',ui-monospace,monospace;
+
+  --blue:#0b0f8c;
+  --violet:#1f1bbf;
+  --btn-light:#e8efff;
+  --read-bg:rgba(31,27,191,.10);
+  --muted:rgba(0,0,0,.5);
+  --inv-accent:#3794ff;
+  --inv-text:#6077b1;
+  --inv-badge:rgba(64,182,233,.22);
+  --grad-display:linear-gradient(136.86deg,#030426 6.33%,#0b0f8c 96.91%);
+
+  --pad-x:125px;     /* section inner padding (matches Figma) */
+  --gutter:23px;     /* outer frame inset                     */
+  --col:780px;       /* text column max-width                 */
+}
+
+/* ---- scaled canvas ---- */
+.page{width:1554px;margin:0 auto;position:relative;background:#fff;overflow:hidden}
+
+/* ============================================================ NAV */
+.nav{position:relative;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  height:81px;padding:21px 73px 0 53px}
+.nav .logo img{height:42px;width:auto}
+.nav-links{display:flex;align-items:center;gap:42px;font-size:16px;line-height:1;color:#000;white-space:nowrap}
+.nav-links a{display:inline-flex;align-items:center;gap:4px}
+.hamburger{display:none;flex-direction:column;gap:5px;width:43px;padding:12px}
+.hamburger span{height:2px;width:100%;background:#000;display:block}
+
+.i{display:inline-block;vertical-align:middle;flex:none}
+.i-ext{width:14px;height:14px;margin-left:2px;transform:translateY(-1px)}
+.i-arr{width:17px;height:14px}
+.i-chart{width:18px;height:18px}
+
+/* ============================================================ PILLS */
+.pill{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.pill--read{background:var(--read-bg);color:var(--violet);font-weight:500;
+  font-size:14px;line-height:1.4;padding:5px 15px;border-radius:15px}
+.pill--light{background:var(--btn-light);color:var(--violet);font-size:14px;
+  padding:10px 20px;border-radius:35px;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);gap:8px}
+.pill--inv{background:var(--inv-badge);color:#fff;font-size:14px;padding:10px 20px;
+  border-radius:35px;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);gap:8px}
+
+/* ============================================================ HERO (home) */
+.hero{margin:19px var(--gutter) 0}
+.hero__media{position:relative;width:100%;aspect-ratio:1508/586;overflow:hidden}
+.hero__media img{position:absolute;max-width:none;
+  width:125.86%;height:323.87%;left:-8.93%;top:-133.88%}
+.hero__media::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(to bottom,rgba(255,255,255,0) 45%,rgba(255,255,255,.8) 80%)}
+
+/* subtle premium drift on hero imagery */
+@keyframes heroDrift{
+  0%{transform:scale(1.0) translate3d(0,0,0)}
+  100%{transform:scale(1.06) translate3d(-1.2%,-1.4%,0)}
+}
+@keyframes canFloat{
+  0%{transform:scale(1.0) translateY(0)}
+  100%{transform:scale(1.035) translateY(-1.2%)}
+}
+.hero__media img,.chero__media img{transform-origin:55% 42%;
+  animation:heroDrift 17s ease-in-out infinite alternate;will-change:transform}
+.product-img{transform-origin:center;
+  animation:canFloat 9s ease-in-out infinite alternate;will-change:transform}
+@media(prefers-reduced-motion:reduce){
+  .hero__media img,.chero__media img,.product-img{animation:none}
+}
+
+.hero__panel{position:relative;z-index:3;margin-top:-64px;
+  background:#fff;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  padding:32px 30px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.hero__panel .group{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%}
+.eyebrow{color:var(--blue);font-size:16px;line-height:1;text-transform:uppercase}
+.hero__title{font-size:36px;line-height:1;text-transform:uppercase;color:#000}
+.hero__sub{font-size:16px;line-height:1.4;color:var(--muted)}
+
+/* ============================================================ GENERIC */
+.label{color:var(--blue);font-size:16px;line-height:1;text-transform:uppercase}
+.body{font-size:21px;line-height:1.4;color:var(--muted)}
+.sec__col{max-width:var(--col);display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+
+/* gradient display headline */
+.display{font-family:var(--sans);line-height:1.0;letter-spacing:-.6px;
+  background:var(--grad-display);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent}
+.display .b1{font-size:33.42px;letter-spacing:-.668px}
+.display .b2{font-size:35.42px;letter-spacing:-.708px}
+.display .b3{font-size:33px;letter-spacing:-.66px}
+.display .it{font-family:var(--serif);font-style:italic;font-weight:500;font-size:39.42px;letter-spacing:-.788px}
+.display .it-lg{font-size:40px;letter-spacing:-.8px}
+.display .sp{font-family:var(--serif);font-size:39.42px}
+
+/* ---- mid block: full-bleed droplet wash behind innovation + product ---- */
+.mid{position:relative;background:#fcfcfd}
+.mid::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:url(assets/droplets.png);background-size:1520px auto;background-position:center top;
+  background-repeat:repeat;opacity:.12;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 9%,#000 40%,rgba(0,0,0,0) 66%);
+          mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 9%,#000 40%,rgba(0,0,0,0) 66%);
+  animation:dropDrift 70s ease-in-out infinite alternate;will-change:background-position}
+@keyframes dropDrift{0%{background-position:center 0}100%{background-position:48px -54px}}
+@media(prefers-reduced-motion:reduce){.mid::before{animation:none}}
+.mid>*{position:relative;z-index:1}
+
+.sec--innov{margin:0 var(--gutter);min-height:865px;display:flex;align-items:center;
+  padding:0 var(--pad-x) 170px}
+.sec--product{margin:-235px var(--gutter) 0;padding:120px var(--pad-x) 170px;
+  display:flex;align-items:center;justify-content:space-between;gap:40px;background:transparent}
+.sec--product .sec__col{max-width:484px;flex:0 1 484px}
+.wordmark{width:145px;height:129px;object-fit:contain}
+.product-img{flex:none;width:524px;height:524px;object-fit:cover}
+
+/* ============================================================ INVESTOR */
+.investor{position:relative;margin:35px var(--gutter) 0;border-radius:30px;overflow:hidden;
+  padding:120px var(--pad-x);display:flex;align-items:center;isolation:isolate}
+.investor__bg{position:absolute;inset:0;border-radius:30px;overflow:hidden;background:#05071c}
+/* real cloud-over-navy composite (matches Figma video+image+gradient fill),
+   with a slow drift to echo the prototype's moving-cloud video */
+.investor__sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;
+  transform-origin:50% 50%;animation:skyDrift 34s ease-in-out infinite alternate;will-change:transform}
+@keyframes skyDrift{
+  0%{transform:scale(1.08) translate3d(1.2%,0.6%,0)}
+  100%{transform:scale(1.14) translate3d(-1.6%,-1.2%,0)}}
+@media(prefers-reduced-motion:reduce){.investor__sky{animation:none}}
+.investor__col{position:relative;z-index:1;max-width:var(--col);display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.investor .label-inv{display:flex;align-items:center;gap:10px;color:var(--inv-accent);
+  font-size:16px;line-height:1;text-transform:uppercase}
+.nasdaq{display:flex;align-items:center;gap:10px}
+.nasdaq__badge{background:var(--inv-badge);border-radius:10px;padding:10px;
+  font-weight:500;font-size:16px;line-height:1;color:#fff;letter-spacing:-.32px}
+.nasdaq__ticker{font-family:var(--mono);font-weight:400;font-size:58px;line-height:1;color:#fff;letter-spacing:-1.74px}
+.investor__sub{font-size:21px;line-height:1.4;color:var(--inv-text)}
+
+/* ============================================================ FOOTER */
+.footer{background:#000;color:#fff;font-family:var(--mono);font-size:11px;line-height:1;
+  text-transform:uppercase;height:189px;margin-top:66px;padding:37px 145px 0;display:flex;align-items:flex-start;gap:52px}
+.footer .spacer{flex:1}
+
+/* ============================================================ COMPANY */
+.chero{margin:19px var(--gutter) 0;position:relative}
+.chero__media{position:relative;width:100%;aspect-ratio:1508/586;overflow:hidden;background:#03031f}
+.chero__media img{position:absolute;max-width:none;
+  width:130.77%;height:336.52%;left:-6.75%;top:-53.42%}
+.chero__panel{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+  padding:32px 30px 30px 111px;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.chero__eyebrow{font-family:var(--mono);font-size:12px;line-height:1;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.chero__title{font-size:36px;line-height:1;text-transform:uppercase;color:#fff}
+
+.sec--mission,.sec--values{margin:0 var(--gutter);padding:120px var(--pad-x) 150px;
+  background:linear-gradient(.3deg,#ffffff 18.6%,#f9f9f9 99.6%)}
+.sec--mission .mwrap,.sec--values .mwrap{max-width:var(--col);display:flex;flex-direction:column;gap:64px}
+.mv-block{display:flex;flex-direction:column;gap:24px}
+.mv-list{display:flex;flex-direction:column;gap:50px;font-size:21px;line-height:1.4}
+.mv-item{display:flex;flex-direction:column;gap:2px}
+.mv-item .h{color:#000;text-transform:uppercase}
+.mv-item .p{color:var(--muted)}
+
+.values-head{display:flex;flex-direction:column;gap:24px}
+.values-title{font-size:33.42px;line-height:1;letter-spacing:-.668px;color:#000}
+.values-list{display:flex;flex-direction:column;gap:50px;font-size:21px;line-height:1.4}
+.value-row{display:flex;gap:52px;align-items:flex-start}
+.value-row .num{display:flex;flex-direction:column;gap:10px;text-transform:uppercase;flex:none;width:230px}
+.value-row .num .n{color:var(--blue)}
+.value-row .num .t{color:#000;white-space:nowrap}
+.value-row .desc{flex:1;min-width:0;color:var(--muted)}
+
+/* built in south florida + stats */
+.built{margin:0 var(--gutter);padding:110px var(--pad-x) 200px}
+.built__head{max-width:var(--col);margin-bottom:71px}
+.stats{display:flex;flex-wrap:wrap;gap:40px 60px;justify-content:space-between;max-width:1266px}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat__row{display:flex;align-items:flex-start;gap:10px}
+.stat__num{color:var(--blue);font-size:64px;line-height:1.4;text-transform:uppercase}
+.stat__unit{font-size:16px;line-height:1;letter-spacing:-.32px;color:#000}
+.stat__unit--day{align-self:flex-start;margin-top:33px}
+.stat__unit--states{align-self:flex-start;margin-top:53px}
+.stat__cap{font-size:33.42px;line-height:1;letter-spacing:-.668px;color:#000}
+.stat__fine{font-size:16px;line-height:1;letter-spacing:-.32px;color:#000}
+.stat--1{width:316px}
+.stat--2{width:282px}
+.stat--3{width:282px}
+
+/* ============================================================ MOBILE DRAWER */
+.drawer{position:fixed;inset:0;z-index:100;display:none}
+.drawer.open{display:block}
+.drawer__scrim{position:absolute;inset:0;background:rgba(0,0,0,.92)}
+.drawer__panel{position:absolute;top:0;right:0;height:100%;width:354px;
+  background:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  padding:27px 33px 34px 39px}
+.drawer__top{display:flex;flex-direction:column;gap:60px}
+.drawer__close{align-self:flex-end;font-size:24px;line-height:0;color:#000}
+.drawer__close svg{width:26px;height:26px}
+.drawer__links{display:flex;flex-direction:column;gap:20px;font-size:24px;line-height:1;color:#000}
+.drawer__links a{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:500}
+.drawer__copy{font-size:12px;line-height:1;color:#9e9e9e}
+
+/* ============================================================ MOBILE (canvas 440) */
+@media(max-width:767px){
+  :root{--gutter:0px}
+  .page{width:440px}
+  .nav{height:auto;padding:24px 16px 0 24px}
+  .nav .logo img{height:40px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+
+  .hero{margin:24px 23px 0}
+  .hero__media img{width:303.46%;height:204.03%;left:-85.79%;top:-61.82%}
+  .hero__panel{margin-top:-8px;padding:20px 30px 40px}
+
+  .mid{background:#fbfbfc}
+  .mid::before{background-size:760px auto}
+  .sec--innov{min-height:0;display:block;margin:48px 0 0;padding:0 35px}
+  .sec--innov .sec__col{gap:42px;max-width:none}
+
+  .sec--product{flex-direction:column;align-items:stretch;gap:43px;
+    padding:80px 36px 170px;margin:55px 0 0}
+  .sec--product .sec__col{max-width:none;flex:1;order:2}
+  .product-img{width:100%;height:auto;aspect-ratio:1/1;order:1}
+
+  .investor{margin:0 8px;padding:120px 28px}
+  .nasdaq__ticker{font-size:54px}
+
+  .footer{height:auto;flex-direction:column;gap:0;min-height:274px;
+    margin-top:0;padding:37px 140px 143px 35px;align-items:stretch}
+  .footer .spacer{display:none}
+  .footer span{margin-bottom:30px}
+  .footer span:last-child{margin-bottom:0}
+
+  .chero{margin:24px 23px 0}
+  .chero__panel{padding:24px 24px 24px 28px}
+  .sec--mission,.sec--values{padding:80px 36px 110px}
+  .sec--mission .mwrap,.sec--values .mwrap{max-width:none}
+  .value-row{flex-direction:column;gap:14px}
+  .value-row .num{width:auto;flex-direction:row;gap:14px}
+  .value-row .num .t{white-space:normal}
+  .built{padding:0 36px 90px}
+  .stats{flex-direction:column;gap:48px}
+  .stat--1,.stat--2,.stat--3{width:100%}
+}
