@@ -111,7 +111,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 /* ---- mid block: full-bleed droplet wash behind innovation + product ---- */
 .mid{position:relative;background:#fcfcfd}
 .mid::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
-  background:url(assets/droplets.png);background-size:1520px auto;background-position:center top;
+  background:url(droplets.png);background-size:1520px auto;background-position:center top;
   background-repeat:repeat;opacity:.12;mix-blend-mode:multiply;
   -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 9%,#000 40%,rgba(0,0,0,0) 66%);
           mask-image:linear-gradient(to bottom,rgba(0,0,0,0) 0%,#000 9%,#000 40%,rgba(0,0,0,0) 66%);
